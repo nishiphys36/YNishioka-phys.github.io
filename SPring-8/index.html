@@ -2,10 +2,362 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>はじめてのサイト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPring-8について｜世界有数の大型放射光施設</title>
+  <!-- MathJax で数式を綺麗にレンダリング -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #0a369d;
+      --secondary: #4472ca;
+      --accent: #00d2ff;
+      --bg: #f4f7fb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, #071952 0%, #0a369d 60%, #1d5b79 100%);
+      color: #ffffff;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 210, 255, 0.2);
+      border: 1px solid var(--accent);
+      color: #e0faff;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.05em;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #dbeafe;
+    }
+
+    nav {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    nav a {
+      display: block;
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      color: var(--primary);
+      margin-bottom: 0.7rem;
+      font-size: 1.15rem;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 15px rgba(10, 54, 157, 0.06);
+      margin-bottom: 1.5rem;
+    }
+
+    .grid .card {
+      margin-bottom: 0;
+    }
+
+    .math-box {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      text-align: center;
+      font-size: 1.2rem;
+      overflow-x: auto;
+    }
+
+    .math-box.highlight {
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    .note {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .photo-placeholder {
+      background: #e2e8f0;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #475569;
+      font-size: 0.92rem;
+      margin-top: 1rem;
+    }
+
+    .highlight-box {
+      background: #eef2ff;
+      border-left: 4px solid var(--primary);
+      padding: 1.2rem 1.4rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 3.5rem 1rem 3rem;
+      }
+      nav a {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>こんにちは！</h1>
-  <p>はじめてのホームページです。</p>
+
+  <header>
+    <span class="badge">兵庫県佐用郡佐用町光都</span>
+    <h1>SPring-8について</h1>
+    <p>
+      世界有数の加速器を持つ大型放射光施設。<br>
+      その仕組みや魅力を、高校物理の知識と実体験を交えて紹介します。
+    </p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#about">1. SPring-8とは</a></li>
+      <li><a href="#accelerator">2. 加速器とは</a></li>
+      <li><a href="#principle">3. 加速器の原理</a></li>
+      <li><a href="#purpose">4. 何に使う？</a></li>
+      <li><a href="#amazing">5. すごいところ</a></li>
+      <li><a href="#experience">6. 使用体験記</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>1. SPring-8とは？</h2>
+      <div class="card">
+        <p>
+          兵庫県佐用郡佐用町<strong>光都（こうと）</strong>にある、世界有数の加速器を持つ放射光施設です。1990年代に約1,000億円をかけて建設されました。
+        </p>
+        <p style="margin-top: 0.8rem;">
+          光都はバブル経済の頃に計画された科学都市で、周囲には兵庫県立大学理学部や兵庫県立大学附属高等学校といった教育施設、ケミプロ化成先端科学技術支援センターなどの研究支援施設、さまざまな企業が集まっています。当初は2万5千人規模の都市計画でしたが、バブル崩壊を経て、現在は1,000人ほどが暮らす静かで緑豊かな街となっています。
+        </p>
+      </div>
+    </section>
+
+    <section id="accelerator">
+      <h2>2. 加速器とは？</h2>
+      <p class="lead">
+        加速器とは、電子や陽子などの荷電粒子を電場や磁場の力を使って光速近くまで加速させる装置です。
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>サイクロトロン</h3>
+          <p>
+            直線型の加速器で大きなエネルギーを得ようとすると、非常に長い距離が必要になります。そこで軌道を円形にして何度もくるくると回しながら加速させる装置が<strong>サイクロトロン</strong>です。高校3年生の物理で学びます。
+          </p>
+        </div>
+        <div class="card">
+          <h3>シンクロトロン</h3>
+          <p>
+            粒子のエネルギーが高くなっても<strong>円の軌道半径を一定</strong>に保てるよう、磁場などを調整できるようにした加速器です。SPring-8はこの仕組みを採用しています。
+          </p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>ちなみに：</strong>世界で最も大きな（最も高いエネルギーまで粒子を加速できる）加速器は、スイスにある欧州原子核研究機構（<strong>CERN</strong>）のLHC（大型ハドロン衝突型加速器）です。
+      </div>
+    </section>
+
+    <section id="principle">
+      <h2>3. 加速器の原理</h2>
+      <p class="lead">
+        荷電粒子（電子や陽子など）が磁場の中で運動すると、<strong>ローレンツ力</strong>と呼ばれる力を受けます。加速器はこの性質を利用して粒子の軌道を曲げ、何度も加速させていきます。
+      </p>
+
+      <div class="card">
+        <h3>① ローレンツ力（軌道を曲げる力）</h3>
+        <p>
+          電気量 $q$ をもつ粒子が、磁束密度 $B$ の一様な磁場の中を速さ $v$ で磁場に垂直に進むとき、運動方向と磁場の両方に垂直な向きに次の大きさの力 $F$ を受けます。
+        </p>
+        <div class="math-box">
+          $$F = qvB$$
+        </div>
+        <p class="note">
+          ※ 常に進行方向に対して垂直に働くため、ローレンツ力自体は粒子の速さ $v$ を変えず（仕事をせず）、<strong>進む向きだけを曲げます</strong>。
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>② 等速円運動の運動方程式と軌道半径</h3>
+        <p>
+          質量 $m$ の粒子がローレンツ力を向心力として半径 $r$ の等速円運動をするとき、運動方程式は次のように表せます。
+        </p>
+        <div class="math-box">
+          $$m\frac{v^2}{r} = qvB$$
+        </div>
+        <p>これを軌道半径 $r$ について解くと、以下の関係が得られます。</p>
+        <div class="math-box highlight">
+          $$r = \frac{mv}{qB}$$
+        </div>
+        <p>
+          この式から、粒子の速さ $v$ が大きくなるほど半径 $r$ も大きくなることがわかります。<br>
+          SPring-8のような<strong>シンクロトロン</strong>では、粒子の速度（運動量 $mv$）が大きくなるのに合わせて磁束密度 $B$ をリアルタイムで強くしていくことで、<strong>軌道半径 $r$ を常に一定に保っています</strong>。
+        </p>
+      </div>
+    </section>
+
+    <section id="purpose">
+      <h2>4. 電子や陽子などを加速して何になるの？</h2>
+      <div class="card">
+        <p>
+          粒子を極めて高いエネルギーまで加速させて衝突させることで、宇宙の初期状態に近い環境を作り出し、<strong>新たな物質や素粒子を発見・生成する</strong>ことができます。
+        </p>
+        <p style="margin-top: 0.8rem;">
+          さらにSPring-8のように、加速した電子の軌道を曲げることで生まれる強力な光（放射光）を取り出せば、物質を壊さずに原子・分子レベルの構造を調べる「巨大な顕微鏡」として、創薬・材料開発・環境技術など幅広い分野で活用できます。
+        </p>
+      </div>
+    </section>
+
+    <section id="amazing">
+      <h2>5. SPring-8のすごいところ</h2>
+      <div class="card">
+        <p>
+          最大の特徴は、<strong>世界一明るい「放射光」</strong>を生み出せることです。放射光とは、光速近くまで加速された電子が磁場で進路を曲げられたときに接線方向へ放出される、非常に強力で指向性の高い光（電磁波）のことです。
+        </p>
+        <p style="margin-top: 0.8rem;">
+          その明るさは太陽の100億倍以上とも言われ、従来の実験室の装置では見えなかった微細な構造や一瞬の化学反応まで鮮明に観察することができます。
+        </p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>6. 私（西岡）も昔、使用していました。</h2>
+      <div class="card">
+        <p>
+          私は兵庫県立大学理学部出身で、光都で5年間（学部2年生〜修士2年生まで）過ごしました。修士1年生のとき、自分が作製していた試料の良し悪しを測定するために、SPring-8を使用させてもらいました。大学からSPring-8までは車で5分ほどなので、大学で試料を作ってすぐに持ち込み、測定できるという恵まれた環境でした。
+        </p>
+        <p style="margin-top: 0.8rem;">
+          私がお借りしていたのは <strong>BL43IR</strong> というビームラインです。BLは「ビームライン」の略で、SPring-8全体では62本のビームラインがあり、番号が振られています。IRは Infrared（赤外線）を意味します。SPring-8では主に波長の短いX線が使われますが、実は出てくる赤外線も非常に明るく、レンズで細く絞って微小な領域の反射率などを高精度に測定できるのです。
+        </p>
+        <div class="highlight-box">
+          SPring-8の使用料金は本来数十万円しますが、<strong>研究成果を非専有（公開）とすることで無料</strong>で利用できます。私も半年くらい入り浸って実験をしていました。
+        </div>
+        <div class="grid" style="margin-top: 1.5rem;">
+          <div class="photo-placeholder">
+            ここに「BL43IRからの風景」の写真を挿入できます<br>
+            （例：<code><img src="bl43ir-view.jpg" alt="BL43IRからの風景" style="width:100%; border-radius:8px;"></code>）
+          </div>
+          <div class="photo-placeholder">
+            ここに「実験で使っていた赤外顕微鏡」の写真を挿入できます<br>
+            （例：<code><img src="microscope.jpg" alt="赤外顕微鏡" style="width:100%; border-radius:8px;"></code>）
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SPring-8 解説ページ</p>
+  </footer>
+
 </body>
 </html>
